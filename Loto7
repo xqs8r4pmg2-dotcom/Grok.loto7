@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Loto7 Lab — Análise & Gerador</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+    header {
+      text-align: center;
+      padding: 24px 0 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    header h1 { font-size: 1.9rem; font-weight: 700; }
+    header p { color: var(--muted); margin-top: 4px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      justify-content: center;
+    }
+    .tab {
+      padding: 10px 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+      color: var(--muted);
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .tab.active, .tab:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .card h2 { font-size: 1.25rem; margin-bottom: 16px; }
+    .numbers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    .ball {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #3b82f6, #1d4ed8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 10px rgba(59,130,246,0.3);
+    }
+    .ball.bonus {
+      background: linear-gradient(145deg, #f59e0b, #d97706);
+    }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 1rem;
+    }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: #334155; color: white; }
+    .btn-secondary:hover { background: #475569; }
+    .btn-success { background: var(--success); color: white; }
+    .btn-group { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .result-box {
+      background: #0f172a;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 16px;
+      text-align: center;
+    }
+    .game-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      background: #0f172a;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+      gap: 8px;
+    }
+    .stat-item {
+      background: #0f172a;
+      border-radius: 8px;
+      padding: 8px 4px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+    .stat-item .num { font-weight: 700; font-size: 1.1rem; }
+    .stat-item .count { color: var(--muted); font-size: 0.75rem; }
+    .hot { color: #f87171; }
+    .cold { color: #60a5fa; }
+    .warning-box {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid var(--warning);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      color: #fcd34d;
+      margin-top: 20px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 500; }
+    @media (max-width: 600px) {
+      .ball { width: 40px; height: 40px; font-size: 1rem; }
+      header h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎱 Loto7 Lab</h1>
+      <p>Análise • Gerador • Simulador — Loto 7 (Japão)</p>
+    </header>
+
+    <div class="tabs">
+      <div class="tab active" data-tab="home">Início</div>
+      <div class="tab" data-tab="generator">Gerador</div>
+      <div class="tab" data-tab="stats">Estatísticas</div>
+      <div class="tab" data-tab="simulator">Simulador</div>
+      <div class="tab" data-tab="mygames">Meus Jogos</div>
+    </div>
+
+    <!-- HOME -->
+    <div id="home" class="panel active">
+      <div class="card">
+        <h2>Último Resultado — Concurso 695</h2>
+        <p style="color:var(--muted); margin-bottom:12px;">18 de setembro de 2026 (Sexta-feira)</p>
+        <div class="numbers" id="latest-main"></div>
+        <div style="margin-top:12px; text-align:center; color:var(--muted);">Bônus</div>
+        <div class="numbers" id="latest-bonus" style="margin-top:8px;"></div>
+        <div class="info-row">
+          <span>1º prêmio: <strong style="color:#fbbf24;">¥1.200.000.000</strong> (1 ganhador)</span>
+          <span>Carry-over atual: ≈ ¥787 milhões</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Próximo Sorteio</h2>
+        <p>25 de setembro de 2026 (Sexta-feira)</p>
+        <p style="margin-top:8px; color:var(--muted);">Valor estimado do 1º prêmio: cerca de ¥600 milhões ~ ¥1,2 bilhão (com carry-over)</p>
+      </div>
+
+      <div class="warning-box">
+        ⚠️ Este aplicativo <strong>não prevê</strong> resultados. Os sorteios são aleatórios e independentes. Use apenas para diversão e organização.
+      </div>
+    </div>
+
+    <!-- GERADOR -->
+    <div id="generator" class="panel">
+      <div class="card">
+        <h2>Gerador de Jogos</h2>
+        <div class="filters">
+          <div>
+            <label>Quantidade de jogos</label>
+            <input type="number" id="qty" value="5" min="1" max="20">
+          </div>
+          <div>
+            <label>Pares desejados (0-7)</label>
+            <input type="number" id="pairs" value="3" min="0" max="7">
+          </div>
+          <div>
+            <label>Soma mínima</label>
+            <input type="number" id="sumMin" value="100" min="28" max="200">
+          </div>
+          <div>
+            <label>Soma máxima</label>
+            <input type="number" id="sumMax" value="160" min="28" max="231">
+          </div>
+          <div>
+            <label>Máx. consecutivos</label>
+            <input type="number" id="maxConsec" value="2" min="0" max="6">
+          </div>
+          <div>
+            <label>Excluir números (ex: 1,7,13)</label>
+            <input type="text" id="exclude" placeholder="opcional">
+          </div>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="generateGames()">Gerar Jogos</button>
+          <button class="btn btn-secondary" onclick="generateRandom()">Aleatório Puro</button>
+        </div>
+        <div id="generated" class="result-box" style="display:none;"></div>
+      </div>
+    </div>
+
+    <!-- ESTATÍSTICAS -->
+    <div id="stats" class="panel">
+      <div class="card">
+        <h2>Frequência (últimos 20 sorteios)</h2>
+        <div class="stats-grid" id="freq-grid"></div>
+        <p style="margin-top:12px; color:var(--muted); font-size:0.85rem;">
+          Vermelho = mais sorteados • Azul = menos sorteados (apenas descritivo)
+        </p>
+      </div>
+    </div>
+
+    <!-- SIMULADOR -->
+    <div id="simulator" class="panel">
+      <div class="card">
+        <h2>Simulador Histórico</h2>
+        <p style="color:var(--muted); margin-bottom:12px;">Digite 7 números separados por espaço ou vírgula</p>
+        <input type="text" id="simInput" placeholder="Ex: 5 12 18 23 27 31 36" style="margin-bottom:12px;">
+        <button class="btn btn-primary" onclick="runSimulator()">Simular</button>
+        <div id="simResult" class="result-box" style="display:none; margin-top:16px;"></div>
+      </div>
+    </div>
+
+    <!-- MEUS JOGOS -->
+    <div id="mygames" class="panel">
+      <div class="card">
+        <h2>Meus Jogos Salvos</h2>
+        <div id="saved-games"></div>
+        <div class="btn-group" style="margin-top:16px;">
+          <button class="btn btn-secondary" onclick="clearSaved()">Limpar Todos</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ========== DADOS HISTÓRICOS (últimos 20 sorteios) ==========
+    const historical = [
+      {n
