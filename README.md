@@ -1,14 +1,18 @@
-# Loto7 Lab
+# 🎱 Loto7 Lab
 
-Aplicativo web para análise, geração de jogos e simulação do **Loto 7** (ロト7) do Japão.
+Aplicativo web para análise, geração de jogos e simulação da **Loto 7** (ロト7) do Japão.
 
-🔗 **Acesse online:** [https://8r4pmg2-dotcom.github.io/](https://8r4pmg2-dotcom.github.io/)
+**🔗 Abrir o app:** [https://xqs8r4pmg2-dotcom.github.io/Grok.loto7/](https://xqs8r4pmg2-dotcom.github.io/Grok.loto7/)
+
+<img src="screenshot.jpg" alt="Tela do Loto7 Lab no celular" width="300">
+
+> ℹ️ Para os resultados sempre atualizados, veja também o site [Loto 7](https://xqs8r4pmg2-dotcom.github.io/Loto-7/) ([repositório](https://github.com/xqs8r4pmg2-dotcom/Loto-7)).
 
 ---
 
 ## Funcionalidades
 
-- Último resultado oficial do Loto 7
+- Último resultado e próximo sorteio
 - Gerador de jogos com filtros (pares/ímpares, soma, consecutivos, exclusão de números)
 - Estatísticas de frequência dos números
 - Simulador histórico (ver quantas vezes um jogo teria acertado no passado)
@@ -32,8 +36,8 @@ Jogue com responsabilidade.
 ## Como usar localmente
 
 1. Baixe o arquivo `index.html`
-2. Abra no navegador (Chrome, Edge, Firefox, etc.)
-3. Pronto — não precisa instalar nada
+2. Abra no navegador (Chrome, Edge, Firefox, Safari etc.)
+3. Pronto, não precisa instalar nada
 
 ---
 
@@ -47,3 +51,14 @@ Jogue com responsabilidade.
 ---
 
 ## Estrutura do projeto
+
+```
+index.html   → o app inteiro, num único arquivo
+README.md    → este arquivo
+```
+
+---
+
+### In English
+
+Loto7 Lab is a single-file web app for Japan's Loto 7: latest result, a filtered pick generator, number-frequency stats and a historical simulator. It does not predict results.
